@@ -34,6 +34,7 @@
     --focus-ring: rgba(15, 23, 42, 0.12);
     --amr: #64748B; --cv: #1D4ED8; --dv: #0F766E; --lf: #B45309; --stk: #6D28D9;
     --hl-bg: #F1F5F9;
+    --edge: #94A3B8;
     --mark: #FDE68A; --mark-fg: #0F172A;
     --warn-bg: #FEF2F2; --warn-fg: #991B1B; --warn-bar: #DC2626;
     --ok-bg: #ECFDF5; --ok-fg: #065F46; --ok-bd: #A7F3D0;
@@ -66,6 +67,7 @@
       --focus-ring: rgba(226, 232, 240, 0.14);
       --amr: #94A3B8; --cv: #60A5FA; --dv: #2DD4BF; --lf: #FBBF24; --stk: #A78BFA;
       --hl-bg: #1C2A40;
+      --edge: #4B5E78;
       --mark: #854D0E; --mark-fg: #FEF3C7;
       --warn-bg: rgba(220, 38, 38, 0.13); --warn-fg: #FCA5A5; --warn-bar: #EF4444;
       --ok-bg: rgba(16, 185, 129, 0.12); --ok-fg: #6EE7B7; --ok-bd: rgba(16, 185, 129, 0.35);
@@ -673,7 +675,7 @@
     width: 100%;
     min-width: 20px;
     height: 1px;
-    background: var(--border-strong);
+    background: var(--edge);
   }
   .edge-line::after {
     content: "";
@@ -682,8 +684,8 @@
     top: -2.5px;
     width: 5px;
     height: 5px;
-    border-top: 1px solid var(--border-strong);
-    border-right: 1px solid var(--border-strong);
+    border-top: 1px solid var(--edge);
+    border-right: 1px solid var(--edge);
     transform: rotate(45deg);
   }
 
@@ -1799,8 +1801,10 @@ function renderScenarios() {
 
     const flowHtml = sc.steps.map((st, idx) => {
       const isHl = terms.some(t => normalize(st.id).includes(normalize(t)));
+      const typeLabel = NODE_TYPE_LABEL[st.type] || st.type.toUpperCase();
+      const showType = !st.id.startsWith(typeLabel);
       const nodeHtml = `<span class="node ${st.type}${isHl ? " hl" : ""}">
-        <span class="node-type">${NODE_TYPE_LABEL[st.type] || st.type.toUpperCase()}</span>
+        ${showType ? `<span class="node-type">${typeLabel}</span>` : ""}
         <span class="node-id">${highlight(st.id, terms)}</span>
         ${st.sub ? `<span class="node-sub">${highlight(st.sub, terms)}</span>` : ""}
       </span>`;
