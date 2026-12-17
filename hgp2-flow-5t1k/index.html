@@ -3,146 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <title>H그린파워 2기 · 현장 물류 시나리오 검색</title>
 <meta name="description" content="H그린파워 2기 현장 물류 시나리오 검색 (출발 컨베이어별 경로·WCS 코드·금지 조건)">
 <meta name="apple-mobile-web-app-title" content="HGP 2기 물류">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#0F172A">
 <link rel="icon" type="image/png" href="hgp-logo.png">
 <link rel="apple-touch-icon" href="hgp-logo-180.png">
 <style>
   :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --surface-2: #eef2f7;
-    --border: #dce3ec;
-    --text: #111827;
-    --text-muted: #5b6678;
-    --accent: #2563eb;
-    --accent-soft: rgba(37, 99, 235, 0.12);
-    --amr-bg: #f1f5f9; --amr-bd: #94a3b8; --amr-fg: #334155;
-    --cv-bg: #eff6ff; --cv-bd: #60a5fa; --cv-fg: #1d4ed8;
-    --dv-bg: #ecfdf5; --dv-bd: #34d399; --dv-fg: #047857;
-    --lf-bg: #fffbeb; --lf-bd: #f59e0b; --lf-fg: #b45309;
-    --stk-bg: #f5f3ff; --stk-bd: #a78bfa; --stk-fg: #6d28d9;
-    --warn-bg: #fef2f2; --warn-bd: #fca5a5; --warn-fg: #b91c1c;
-    --ok-bg: #f0fdf4; --ok-bd: #86efac; --ok-fg: #15803d;
-    --mark: #fde047;
-    --mark-fg: #111827;
-    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    color-scheme: light;
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #0F172A;
+    --text-2: #334155;
+    --text-muted: #64748B;
+    --ink: #0F172A;
+    --ink-fg: #FFFFFF;
+    --header-bg: #0F172A;
+    --header-border: #1E293B;
+    --header-text: #F8FAFC;
+    --header-muted: #94A3B8;
+    --accent: #DC2626;
+    --focus-border: #0F172A;
+    --focus-ring: rgba(15, 23, 42, 0.12);
+    --amr: #64748B; --cv: #1D4ED8; --dv: #0F766E; --lf: #B45309; --stk: #6D28D9;
+    --hl-bg: #F1F5F9;
+    --mark: #FDE68A; --mark-fg: #0F172A;
+    --warn-bg: #FEF2F2; --warn-fg: #991B1B; --warn-bar: #DC2626;
+    --ok-bg: #ECFDF5; --ok-fg: #065F46; --ok-bd: #A7F3D0;
+    --via-bg: #FFFBEB; --via-fg: #92400E; --via-bd: #FDE68A;
+    --radius: 6px;
+    --radius-sm: 4px;
+    --container: 980px;
+    --sans: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0c111b;
-      --surface: #141b29;
-      --surface-2: #1c2638;
-      --border: #28354d;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.16);
-      --amr-bg: #1e293b; --amr-bd: #64748b; --amr-fg: #cbd5e1;
-      --cv-bg: #172554; --cv-bd: #3b82f6; --cv-fg: #93c5fd;
-      --dv-bg: #064e3b; --dv-bd: #10b981; --dv-fg: #6ee7b7;
-      --lf-bg: #451a03; --lf-bd: #f59e0b; --lf-fg: #fcd34d;
-      --stk-bg: #2e1065; --stk-bd: #8b5cf6; --stk-fg: #c4b5fd;
-      --warn-bg: #450a0a; --warn-bd: #dc2626; --warn-fg: #fca5a5;
-      --ok-bg: #052e16; --ok-bd: #16a34a; --ok-fg: #86efac;
-      --mark: #ca8a04;
-      --mark-fg: #ffffff;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+      --bg: #0A0F1A;
+      --surface: #111A2B;
+      --surface-2: #0D1422;
+      --border: #1E2A3D;
+      --border-strong: #2E3F57;
+      --text: #E8EDF3;
+      --text-2: #C7D2DE;
+      --text-muted: #8899AD;
+      --ink: #E2E8F0;
+      --ink-fg: #0B1220;
+      --header-bg: #060A12;
+      --header-border: #1B2536;
+      --header-text: #F1F5F9;
+      --header-muted: #8494A8;
+      --accent: #EF4444;
+      --focus-border: #94A3B8;
+      --focus-ring: rgba(226, 232, 240, 0.14);
+      --amr: #94A3B8; --cv: #60A5FA; --dv: #2DD4BF; --lf: #FBBF24; --stk: #A78BFA;
+      --hl-bg: #1C2A40;
+      --mark: #854D0E; --mark-fg: #FEF3C7;
+      --warn-bg: rgba(220, 38, 38, 0.13); --warn-fg: #FCA5A5; --warn-bar: #EF4444;
+      --ok-bg: rgba(16, 185, 129, 0.12); --ok-fg: #6EE7B7; --ok-bd: rgba(16, 185, 129, 0.35);
+      --via-bg: rgba(245, 158, 11, 0.12); --via-fg: #FCD34D; --via-bd: rgba(245, 158, 11, 0.35);
     }
   }
 
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   html, body {
     margin: 0;
     padding: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-family: var(--sans);
+    line-height: 1.5;
     -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
   }
   .mono {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--mono);
     font-variant-numeric: tabular-nums;
   }
-
-  .app {
-    max-width: 960px;
-    margin: 0 auto;
-    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  button { font-family: inherit; }
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--focus-border);
+    outline-offset: 2px;
   }
+  .hidden { display: none !important; }
 
-  /* Header & Tabs */
+  /* ---------- Header ---------- */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 14px 10px;
-    box-shadow: var(--shadow);
+    background: var(--header-bg);
+    color: var(--header-text);
+    border-bottom: 1px solid var(--header-border);
+  }
+  .topbar-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 20px;
   }
   .title-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 12px;
+    padding-top: 12px;
   }
   .app-title {
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 12px;
     min-width: 0;
   }
   .brand-logo {
     flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     object-fit: cover;
     display: block;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
   }
   .title-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     min-width: 0;
-    line-height: 1.15;
+    line-height: 1.1;
   }
   .title-brand {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0;
-    color: var(--text-muted);
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--header-muted);
     white-space: nowrap;
   }
   .gen-badge {
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 1.35;
-    letter-spacing: 0;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: #d81f26;
-    color: #fff;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    padding: 0 5px;
+    border-radius: 2px;
+    background: var(--accent);
+    color: #FFFFFF;
     white-space: nowrap;
   }
   .title-main {
     font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--header-text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -150,102 +174,138 @@
   .title-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex: 0 0 auto;
   }
   .badge-count {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--header-muted);
+    padding: 3px 8px;
+    border: 1px solid var(--header-border);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.03);
+    white-space: nowrap;
   }
+  .reset-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: #CBD5E1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .reset-btn:hover { border-color: rgba(255, 255, 255, 0.45); color: #FFFFFF; }
+
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    background: var(--surface-2);
-    padding: 4px;
-    border-radius: 10px;
+    display: flex;
+    gap: 2px;
+    margin-top: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+  .tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
+    position: relative;
     border: 0;
     background: transparent;
-    color: var(--text-muted);
-    font-family: inherit;
+    color: var(--header-muted);
     font-size: 13px;
-    font-weight: 700;
-    padding: 7px 6px;
-    border-radius: 7px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 10px 14px 11px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
-  .tab-btn.active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  }
+  .tab-btn:hover { color: #E2E8F0; }
+  .tab-btn.active { color: #FFFFFF; border-bottom-color: var(--accent); }
 
-  .content {
-    padding: 12px 14px;
+  /* ---------- Layout ---------- */
+  main.content {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 18px 20px 0;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
   }
-
-  /* Search Panel */
-  .search-box {
+  .panel {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 12px;
-    box-shadow: var(--shadow);
+    border-radius: var(--radius);
   }
+
+  /* ---------- Search ---------- */
+  .search-box { padding: 16px; margin-bottom: 14px; }
   .search-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 12px;
   }
-  @media (min-width: 680px) {
-    .search-grid {
-      grid-template-columns: 1fr 1fr;
-    }
+  @media (min-width: 720px) {
+    .search-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   }
-  .field-wrap {
-    position: relative;
-    min-width: 0;
-  }
+  .field-wrap { position: relative; min-width: 0; }
   .field-label {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    font-size: 11px;
+    gap: 8px;
+    font-size: 11.5px;
     font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-    padding-left: 2px;
+    color: var(--text-2);
+    letter-spacing: 0.01em;
+    margin-bottom: 6px;
   }
-  .input-row {
-    position: relative;
-    display: flex;
-    align-items: center;
+  .field-label .en {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-right: 6px;
+  }
+  .field-hint {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .input-row { position: relative; }
+  .input-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    margin-top: -7.5px;
+    color: var(--text-muted);
+    pointer-events: none;
   }
   .search-input {
     width: 100%;
     height: 42px;
-    padding: 0 36px 0 12px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    background: var(--surface-2);
+    padding: 0 36px 0 34px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
     color: var(--text);
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
     outline: none;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
+  .search-input:hover { border-color: #94A3B8; }
   .search-input:focus {
-    border-color: var(--accent);
-    background: var(--surface);
+    border-color: var(--focus-border);
+    box-shadow: 0 0 0 3px var(--focus-ring);
   }
   .search-input::placeholder {
     color: var(--text-muted);
@@ -255,493 +315,784 @@
   .clear-btn {
     position: absolute;
     right: 8px;
+    top: 50%;
+    margin-top: -12px;
     width: 24px;
     height: 24px;
     border: 0;
-    border-radius: 50%;
-    background: var(--border);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 700;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 500;
     cursor: pointer;
     display: none;
     align-items: center;
     justify-content: center;
   }
+  .clear-btn:hover { background: var(--surface-2); color: var(--text); }
   .clear-btn.show { display: flex; }
 
-  .chips-scroll {
+  /* ---------- Filters ---------- */
+  .filters {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
     display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 8px 0 2px;
-    scrollbar-width: none;
-    min-width: 0;
+    flex-direction: column;
+    gap: 10px;
   }
-  .chips-scroll::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: 0 0 auto;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
+  .filter-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
   }
-  .chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .chip.warn-chip.active {
-    background: var(--warn-fg);
-    border-color: var(--warn-fg);
-    color: #fff;
-  }
-
-  .quick-starts {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--border);
-  }
-  .quick-starts-title {
+  .filter-label {
+    flex: 0 0 30px;
+    padding-top: 6px;
     font-size: 11px;
     font-weight: 700;
     color: var(--text-muted);
-    margin-bottom: 6px;
+    letter-spacing: 0.04em;
   }
-  .quick-node {
-    flex: 0 0 auto;
-    border: 1px solid var(--cv-bd);
-    background: var(--cv-bg);
-    color: var(--cv-fg);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 9px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .quick-node.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  /* Summary Banner for Depart Search */
-  .depart-summary {
-    background: var(--accent-soft);
-    border: 1px solid var(--accent);
-    border-radius: 12px;
-    padding: 11px 13px;
-    margin-bottom: 12px;
-  }
-  .depart-summary-head {
-    font-size: 14px;
-    font-weight: 800;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .dest-pill-list {
+  .seg-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
+    min-width: 0;
   }
-  .dest-pill {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 9px;
-    border-radius: 8px;
+  .seg {
+    border: 1px solid var(--border-strong);
     background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg.seg-text { font-family: var(--sans); }
+  .seg:hover { border-color: #94A3B8; color: var(--text); }
+  .seg.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ink-fg);
+  }
+  .seg.warn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
   }
 
-  /* Scenario Cards */
-  .cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
+  /* ---------- Quick start ---------- */
+  .quick-starts {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
+  .quick-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .quick-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-2);
+  }
+  .quick-title .en {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-right: 6px;
+  }
+  .quick-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  @media (min-width: 560px) {
+    .quick-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .quick-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  }
+  .quick-node {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 2px;
+    border-radius: 3px;
+    text-align: center;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+  }
+  .quick-node:hover { border-color: #94A3B8; color: var(--text); background: var(--surface); }
+  .quick-node.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ink-fg);
+  }
+
+  /* ---------- Depart summary ---------- */
+  .depart-summary {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--ink);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .depart-summary-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    margin-bottom: 10px;
+  }
+  .depart-kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  .depart-from {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .depart-text { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .depart-count {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .dest-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dest-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--surface-2);
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .dest-arrow { color: var(--text-muted); }
+  .dest-name { font-weight: 700; color: var(--text); }
+  .dest-code { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+
+  /* ---------- Scenario cards ---------- */
+  .cards { display: flex; flex-direction: column; gap: 10px; }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 13px;
-    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    transition: border-color 0.15s ease;
   }
+  .card:hover { border-color: var(--border-strong); }
   .card-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 9px;
+    gap: 14px;
+    margin-bottom: 12px;
   }
+  .card-main { min-width: 0; }
   .card-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     margin-bottom: 4px;
   }
   .line-badge {
     font-size: 11px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: var(--surface-2);
+    font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--text-muted);
-    border: 1px solid var(--border);
   }
   .match-badge {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 1px 6px;
+    border-radius: 2px;
+    border: 1px solid var(--ok-bd);
     background: var(--ok-bg);
     color: var(--ok-fg);
-    border: 1px solid var(--ok-bd);
+    white-space: nowrap;
   }
   .match-badge.via {
-    background: var(--lf-bg);
-    color: var(--lf-fg);
-    border-color: var(--lf-bd);
+    border-color: var(--via-bd);
+    background: var(--via-bg);
+    color: var(--via-fg);
   }
   .card-title {
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
+    color: var(--text);
+    overflow-wrap: anywhere;
   }
-  .wcs-badge {
+  .wcs-box {
     flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    max-width: 46%;
+  }
+  .wcs-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  .wcs-code {
+    font-family: var(--mono);
     font-size: 12px;
-    font-weight: 800;
-    padding: 4px 9px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid var(--accent);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 3px 8px;
     text-align: right;
+    overflow-wrap: anywhere;
   }
 
-  /* Flow Steps */
+  /* Step line */
   .flow {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
-    padding: 9px 10px;
+    gap: 7px 4px;
+    padding: 10px 12px;
     background: var(--surface-2);
-    border-radius: 10px;
-    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
   }
   .node {
     display: inline-flex;
     flex-direction: column;
-    align-items: center;
-    padding: 4px 8px;
-    border-radius: 7px;
-    border: 1.5px solid;
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1.2;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 66px;
+    max-width: 100%;
+    padding: 5px 9px 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-top: 2px solid var(--node-color, var(--amr));
+    border-radius: 3px;
+    line-height: 1.25;
   }
-  .node small {
-    font-size: 10px;
-    font-weight: 600;
-    opacity: 0.88;
-    margin-top: 1px;
+  .node-type {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--node-color, var(--amr));
+    text-transform: uppercase;
   }
-  .node.amr { background: var(--amr-bg); border-color: var(--amr-bd); color: var(--amr-fg); }
-  .node.cv  { background: var(--cv-bg);  border-color: var(--cv-bd);  color: var(--cv-fg); }
-  .node.dv  { background: var(--dv-bg);  border-color: var(--dv-bd);  color: var(--dv-fg); }
-  .node.lf  { background: var(--lf-bg);  border-color: var(--lf-bd);  color: var(--lf-fg); }
-  .node.stk { background: var(--stk-bg); border-color: var(--stk-bd); color: var(--stk-fg); }
-  .node.hl  { box-shadow: 0 0 0 2.5px var(--accent); transform: scale(1.03); }
-
-  .arrow {
+  .node-id {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .node-sub {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+  .node.amr { --node-color: var(--amr); }
+  .node.cv  { --node-color: var(--cv); }
+  .node.dv  { --node-color: var(--dv); }
+  .node.lf  { --node-color: var(--lf); }
+  .node.stk { --node-color: var(--stk); }
+  .node.hl {
+    background: var(--hl-bg);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .edge {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 2px;
+    min-width: 22px;
+    flex: 0 1 auto;
+  }
+  .edge-code {
+    font-family: var(--mono);
     font-size: 10px;
     font-weight: 700;
-    color: var(--text-muted);
-    padding: 0 1px;
+    line-height: 1.1;
+    color: var(--text-2);
+    text-align: center;
+    max-width: 112px;
+    overflow-wrap: anywhere;
   }
-  .arrow-code {
-    font-size: 10px;
-    color: var(--accent);
-    margin-bottom: -2px;
+  .edge-line {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 20px;
+    height: 1px;
+    background: var(--border-strong);
+  }
+  .edge-line::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -2.5px;
+    width: 5px;
+    height: 5px;
+    border-top: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border-strong);
+    transform: rotate(45deg);
   }
 
-  /* Rules / Notes */
+  /* Notes */
   .notes {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    margin-top: 10px;
   }
   .note {
     font-size: 12.5px;
-    line-height: 1.45;
-    padding: 6px 9px;
-    border-radius: 8px;
+    line-height: 1.55;
+    padding: 6px 10px;
+    border-radius: 0 3px 3px 0;
     background: var(--surface-2);
-    color: var(--text);
+    color: var(--text-2);
+    border-left: 2px solid var(--border-strong);
   }
   .note.warn {
     background: var(--warn-bg);
-    border: 1px solid var(--warn-bd);
     color: var(--warn-fg);
-    font-weight: 700;
+    border-left: 3px solid var(--warn-bar);
+    font-weight: 600;
   }
-  .note.info {
-    border-left: 3px solid var(--accent);
+  .note-tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 4px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    color: var(--warn-bar);
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    vertical-align: 1px;
   }
 
   mark {
     background: var(--mark);
     color: var(--mark-fg);
     padding: 0 2px;
-    border-radius: 3px;
+    border-radius: 2px;
   }
 
   .empty-state {
-    text-align: center;
-    padding: 36px 16px;
+    padding: 40px 16px;
     background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: 14px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
     color: var(--text-muted);
-    font-size: 14px;
+    font-size: 13.5px;
+    line-height: 1.8;
+    text-align: center;
   }
+  .empty-state b { color: var(--text); font-family: var(--mono); font-weight: 700; }
 
-  /* Dictionary Tab */
+  /* ---------- Dictionary ---------- */
   .dict-section {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 13px;
-    margin-bottom: 12px;
-    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 2px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-index {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
   }
   .dict-title {
+    margin: 0;
     font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
   .dict-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
   }
-  .dict-table th, .dict-table td {
+  .dict-table th {
     text-align: left;
-    padding: 7px 6px;
+    padding: 9px 8px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  .dict-table td {
+    text-align: left;
+    padding: 9px 8px;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
+    line-height: 1.55;
+    color: var(--text-2);
   }
-  .dict-table th {
-    font-size: 11px;
-    color: var(--text-muted);
-    font-weight: 700;
-  }
+  .dict-table td:first-child { width: 132px; }
   .dict-table tr:last-child td { border-bottom: 0; }
   .code-tag {
     display: inline-block;
     padding: 2px 6px;
-    border-radius: 5px;
+    border-radius: 3px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    font-weight: 800;
+    color: var(--text);
+    font-family: var(--mono);
+    font-weight: 700;
     font-size: 12px;
+    overflow-wrap: anywhere;
   }
 
-  /* Maps Tab */
+  /* ---------- Maps ---------- */
+  .maps-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .maps-title {
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .map-tip {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
   .map-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: var(--radius);
     padding: 12px;
     margin-bottom: 12px;
-    box-shadow: var(--shadow);
   }
-  .map-card h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    font-weight: 800;
-  }
-  .map-card img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    display: block;
-    cursor: zoom-in;
-  }
-  .map-tip {
-    font-size: 12px;
-    color: var(--text-muted);
+  .map-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
     margin-bottom: 10px;
   }
+  .map-card h3 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .map-zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .map-zoom svg { width: 13px; height: 13px; }
+  .map-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: #FFFFFF;
+    cursor: zoom-in;
+  }
 
-  /* Lightbox */
+  /* ---------- Footer ---------- */
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ---------- Lightbox ---------- */
   .lightbox {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(0,0,0,0.92);
+    background: rgba(2, 6, 23, 0.94);
     display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 12px;
+    padding: 16px;
   }
   .lightbox.open { display: flex; }
   .lightbox img {
     max-width: 100%;
-    max-height: 85vh;
+    max-height: 84vh;
     object-fit: contain;
-    border-radius: 6px;
+    border-radius: 2px;
   }
   .lightbox-close {
-    margin-top: 12px;
-    padding: 8px 20px;
-    border-radius: 999px;
-    border: 0;
-    background: #fff;
-    color: #111;
-    font-weight: 800;
-    font-size: 14px;
+    margin-top: 14px;
+    padding: 8px 22px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 13px;
     cursor: pointer;
   }
+  .lightbox-close:hover { background: #FFFFFF; color: #0F172A; }
 
-  .hidden { display: none !important; }
+  /* ---------- Mobile ---------- */
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 0 14px; }
+    main.content { padding: 14px 12px 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    .tab-btn { padding: 10px 10px 11px; font-size: 13px; }
+    .search-box { padding: 14px 12px; }
+    .field-label { flex-wrap: wrap; gap: 0 8px; }
+    .quick-hint { display: none; }
+    .card { padding: 13px 13px; }
+    .card-top { flex-direction: column; gap: 8px; }
+    .wcs-box { flex-direction: row; align-items: center; gap: 6px; max-width: 100%; }
+    .wcs-code { text-align: left; }
+    .flow { padding: 9px 10px; gap: 6px 3px; }
+    .node { min-width: 58px; padding: 5px 7px 6px; }
+    .node-id { font-size: 12px; }
+    .dict-section { padding: 14px 12px; }
+    .dict-table td:first-child { width: 100px; }
+    .dict-table th, .dict-table td { padding-left: 5px; padding-right: 5px; }
+    .code-tag { font-size: 11px; padding: 2px 4px; }
+    .filter-label { flex-basis: 26px; }
+  }
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
+<header class="topbar">
+  <div class="topbar-inner">
     <div class="title-row">
       <div class="app-title">
-        <img class="brand-logo" src="hgp-logo.png" srcset="hgp-logo-72.png 72w, hgp-logo.png 512w" sizes="36px" width="36" height="36" alt="H그린파워 로고" decoding="async">
+        <img class="brand-logo" src="hgp-logo.png" srcset="hgp-logo-72.png 72w, hgp-logo.png 512w" sizes="34px" width="34" height="34" alt="H그린파워 로고" decoding="async">
         <span class="title-text">
-          <span class="title-brand">H그린파워 <span class="gen-badge">2기</span></span>
+          <span class="title-brand">H GREEN POWER <span class="gen-badge">2기</span></span>
           <span class="title-main">현장 물류 시나리오</span>
         </span>
       </div>
       <div class="title-actions">
         <span class="badge-count" id="resultCount">0건</span>
-        <button class="chip" id="resetAllBtn" type="button">초기화</button>
+        <button class="reset-btn" id="resetAllBtn" type="button">초기화</button>
       </div>
     </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="search" type="button">🔍 경로·시나리오</button>
-      <button class="tab-btn" data-tab="dict" type="button">📋 코드·비트 사전</button>
-      <button class="tab-btn" data-tab="maps" type="button">🗺️ 도면 원본</button>
+    <nav class="tabs" role="tablist" aria-label="페이지 구역">
+      <button class="tab-btn active" data-tab="search" type="button" role="tab" aria-selected="true">경로·시나리오</button>
+      <button class="tab-btn" data-tab="dict" type="button" role="tab" aria-selected="false">코드·비트 사전</button>
+      <button class="tab-btn" data-tab="maps" type="button" role="tab" aria-selected="false">도면 원본</button>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main class="content">
-    <!-- TAB 1: SCENARIO SEARCH -->
-    <section id="tab-search">
-      <div class="search-box">
-        <div class="search-grid">
-          <div class="field-wrap">
-            <div class="field-label">
-              <span>출발 컨베이어 / 설비</span>
-              <span style="font-weight:600">어디로 갈 수 있는지 바로 조회</span>
-            </div>
-            <div class="input-row">
-              <input id="fromInput" class="search-input mono" type="text" placeholder="예: C124, C123, C224, C104, STK#1" autocomplete="off">
-              <button id="clearFrom" class="clear-btn" type="button" aria-label="출발 지우기">×</button>
-            </div>
-          </div>
-          <div class="field-wrap">
-            <div class="field-label">
-              <span>목적지 · WCS 코드 · 비트 · 키워드</span>
-              <span style="font-weight:600">통합 검색</span>
-            </div>
-            <div class="input-row">
-              <input id="queryInput" class="search-input" type="text" placeholder="예: 121, 999, M13196, R1007, 금지, 적재기" autocomplete="off">
-              <button id="clearQuery" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
-            </div>
+<main class="content">
+  <!-- TAB 1: SCENARIO SEARCH -->
+  <section id="tab-search" role="tabpanel">
+    <div class="panel search-box">
+      <div class="search-grid">
+        <div class="field-wrap">
+          <label class="field-label" for="fromInput">
+            <span><span class="en">FROM</span>출발 컨베이어 / 설비</span>
+            <span class="field-hint">어디로 갈 수 있는지 바로 조회</span>
+          </label>
+          <div class="input-row">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="fromInput" class="search-input mono" type="text" placeholder="예: C124, C123, C224, C104, STK#1" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button id="clearFrom" class="clear-btn" type="button" aria-label="출발 지우기">×</button>
           </div>
         </div>
-
-        <div class="chips-scroll" id="lineChips">
-          <button class="chip active" data-line="ALL" type="button">전체 라인</button>
-          <button class="chip" data-line="2F-1" type="button">2F 1라인</button>
-          <button class="chip" data-line="2F-2" type="button">2F 2라인</button>
-          <button class="chip" data-line="1F-3" type="button">1F 3라인</button>
-          <button class="chip" data-line="1F-4" type="button">1F 4라인</button>
-          <button class="chip warn-chip" data-tag="warn" type="button">⚠️ 금지·알람·예외</button>
-          <button class="chip" data-tag="fifo" type="button">⏱️ 선입선출</button>
-          <button class="chip" data-tag="div" type="button">🔀 분리기·적재기</button>
-        </div>
-
-        <div class="quick-starts">
-          <div class="quick-starts-title">자주 묻는 출발 설비 바로 선택 (누르면 갈 수 있는 목적지 전체 표시)</div>
-          <div class="chips-scroll" id="quickFromChips"></div>
+        <div class="field-wrap">
+          <label class="field-label" for="queryInput">
+            <span><span class="en">SEARCH</span>목적지 · WCS 코드 · 비트 · 키워드</span>
+            <span class="field-hint">통합 검색</span>
+          </label>
+          <div class="input-row">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="queryInput" class="search-input" type="text" placeholder="예: 121, 999, M13196, R1007, 금지, 적재기" autocomplete="off" spellcheck="false">
+            <button id="clearQuery" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
+          </div>
         </div>
       </div>
 
-      <div id="departSummary" class="depart-summary hidden"></div>
-      <div id="cardsContainer" class="cards"></div>
-    </section>
-
-    <!-- TAB 2: DICTIONARY -->
-    <section id="tab-dict" class="hidden">
-      <div class="dict-section">
-        <div class="dict-title">🚨 주요 PLC 비트 · 레지스터 · 알람</div>
-        <table class="dict-table">
-          <thead>
-            <tr><th style="width:105px">주소/코드</th><th>의미 및 조건</th></tr>
-          </thead>
-          <tbody id="bitTableBody"></tbody>
-        </table>
+      <div class="filters" id="lineChips">
+        <div class="filter-row">
+          <span class="filter-label">라인</span>
+          <div class="seg-group">
+            <button class="seg active" data-line="ALL" type="button">전체 라인</button>
+            <button class="seg" data-line="2F-1" type="button">2F 1라인</button>
+            <button class="seg" data-line="2F-2" type="button">2F 2라인</button>
+            <button class="seg" data-line="1F-3" type="button">1F 3라인</button>
+            <button class="seg" data-line="1F-4" type="button">1F 4라인</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">구분</span>
+          <div class="seg-group">
+            <button class="seg seg-text warn" data-tag="warn" type="button">금지·알람·예외</button>
+            <button class="seg seg-text" data-tag="fifo" type="button">선입선출</button>
+            <button class="seg seg-text" data-tag="div" type="button">분리기·적재기</button>
+          </div>
+        </div>
       </div>
 
-      <div class="dict-section">
-        <div class="dict-title">🎯 WCS 목적지 코드 & 스태커 B코드</div>
-        <table class="dict-table">
-          <thead>
-            <tr><th style="width:105px">코드</th><th>라인 및 동작</th></tr>
-          </thead>
-          <tbody id="wcsTableBody"></tbody>
-        </table>
+      <div class="quick-starts">
+        <div class="quick-head">
+          <span class="quick-title"><span class="en">QUICK START</span>자주 묻는 출발 설비</span>
+          <span class="quick-hint">누르면 갈 수 있는 목적지 전체 표시</span>
+        </div>
+        <div class="quick-grid" id="quickFromChips"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- TAB 3: MAPS -->
-    <section id="tab-maps" class="hidden">
-      <div class="map-tip">도면을 누르면 크게 볼 수 있어요.</div>
-      <div class="map-card">
+    <aside id="departSummary" class="depart-summary hidden" aria-live="polite"></aside>
+    <div id="cardsContainer" class="cards"></div>
+  </section>
+
+  <!-- TAB 2: DICTIONARY -->
+  <section id="tab-dict" class="hidden" role="tabpanel">
+    <div class="dict-section">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <h2 class="dict-title">주요 PLC 비트 · 레지스터 · 알람</h2>
+      </div>
+      <table class="dict-table">
+        <thead>
+          <tr><th>주소 / 코드</th><th>의미 및 조건</th></tr>
+        </thead>
+        <tbody id="bitTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="dict-section">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <h2 class="dict-title">WCS 목적지 코드 &amp; 스태커 B코드</h2>
+      </div>
+      <table class="dict-table">
+        <thead>
+          <tr><th>코드</th><th>라인 및 동작</th></tr>
+        </thead>
+        <tbody id="wcsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: MAPS -->
+  <section id="tab-maps" class="hidden" role="tabpanel">
+    <div class="maps-head">
+      <div>
+        <span class="section-index">03 / DRAWINGS</span>
+        <h2 class="maps-title">도면 원본</h2>
+      </div>
+      <span class="map-tip">도면을 누르면 확대됩니다</span>
+    </div>
+    <div class="map-card">
+      <div class="map-card-head">
         <h3>2F 1라인 물류 흐름 (분리기 C101 · L110 · L120)</h3>
-        <img src="map-2f-1line.jpg" alt="2F 1라인 물류 흐름" onclick="openLightbox(this.src)">
+        <span class="map-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</span>
       </div>
-      <div class="map-card">
+      <img src="map-2f-1line.jpg" alt="2F 1라인 물류 흐름" onclick="openLightbox(this.src)">
+    </div>
+    <div class="map-card">
+      <div class="map-card-head">
         <h3>2F 2라인 물류 흐름 (입고 211 · L210 · L220)</h3>
-        <img src="map-2f-2line.jpg" alt="2F 2라인 물류 흐름" onclick="openLightbox(this.src)">
+        <span class="map-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</span>
       </div>
-      <div class="map-card">
+      <img src="map-2f-2line.jpg" alt="2F 2라인 물류 흐름" onclick="openLightbox(this.src)">
+    </div>
+    <div class="map-card">
+      <div class="map-card-head">
         <h3>1F 3·4라인 물류 흐름 (L310 · L410 · STK#3·4)</h3>
-        <img src="map-1f-34line.jpg" alt="1F 3·4라인 물류 흐름" onclick="openLightbox(this.src)">
+        <span class="map-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>확대</span>
       </div>
-    </section>
-  </main>
-</div>
+      <img src="map-1f-34line.jpg" alt="1F 3·4라인 물류 흐름" onclick="openLightbox(this.src)">
+    </div>
+  </section>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <footer class="footer">
+    <span>H그린파워 2기 · 현장 물류 시나리오</span>
+    <span class="mono">26 SCENARIOS · 내부 참고용</span>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="도면 확대" onclick="closeLightbox()">
   <img id="lightboxImg" src="" alt="확대 도면">
   <button class="lightbox-close" type="button">닫기</button>
 </div>
@@ -766,7 +1117,7 @@ const SCENARIOS = [
     ],
     notes: [
       { type: "info", text: "101은 C101 대기, 999는 분리 동작. 분리 후 상단은 RFID 재판독 → 새 데이터로 배출." },
-      { type: "warn", text: "⚠️ 998 또는 103+2단 입력 시 → 지령이상 알람 M13196 발생." }
+      { type: "warn", text: "998 또는 103+2단 입력 시 → 지령이상 알람 M13196 발생." }
     ]
   },
   {
@@ -787,7 +1138,7 @@ const SCENARIOS = [
       { id: "STK#1", sub: "입고", type: "stk", edge: "" }
     ],
     notes: [
-      { type: "warn", text: "⚠️ 998 또는 103+2단 입력 시 → 지령이상 알람 M13196 발생." }
+      { type: "warn", text: "998 또는 103+2단 입력 시 → 지령이상 알람 M13196 발생." }
     ]
   },
   {
@@ -807,7 +1158,7 @@ const SCENARIOS = [
       { id: "AMR", sub: "배출", type: "amr", edge: "" }
     ],
     notes: [
-      { type: "warn", text: "⚠️ 112(STK#1 입고) 조건은 로직상 있으나 실제 들어오는 경로 없음." }
+      { type: "warn", text: "112(STK#1 입고) 조건은 로직상 있으나 실제 들어오는 경로 없음." }
     ]
   },
   {
@@ -849,7 +1200,7 @@ const SCENARIOS = [
     ],
     notes: [
       { type: "info", text: "선입선출: M12061(C124) / M12062(C123) / M12063(C125). 리프트 ↑ 121·122·111·114·123." },
-      { type: "warn", text: "⚠️ C124 → C120: WCS TO STATION(R1007) = 123이면 투입 금지!" }
+      { type: "warn", text: "C124 → C120: WCS TO STATION(R1007) = 123이면 투입 금지!" }
     ]
   },
   {
@@ -873,7 +1224,7 @@ const SCENARIOS = [
     ],
     notes: [
       { type: "info", text: "C126 → C114는 C114가 비어있을 때만 진입. 선입선출 M12061(C124)." },
-      { type: "warn", text: "⚠️ C124 → C120: WCS TO STATION(R1007) = 123이면 투입 금지!" }
+      { type: "warn", text: "C124 → C120: WCS TO STATION(R1007) = 123이면 투입 금지!" }
     ]
   },
   {
@@ -893,7 +1244,7 @@ const SCENARIOS = [
       { id: "STK#1", sub: "입고", type: "stk", edge: "" }
     ],
     notes: [
-      { type: "warn", text: "⚠️ C124 → C120: WCS TO STATION(R1007) = 123이면 금지! (123은 C123이 비어 있을 때만 우선, 아니면 M1483 만재)" }
+      { type: "warn", text: "C124 → C120: WCS TO STATION(R1007) = 123이면 금지! (123은 C123이 비어 있을 때만 우선, 아니면 M1483 만재)" }
     ]
   },
   {
@@ -995,7 +1346,7 @@ const SCENARIOS = [
       { id: "AMR", sub: "배출", type: "amr", edge: "" }
     ],
     notes: [
-      { type: "warn", text: "⚠️ 212(STK#2 입고) 조건은 로직상 있으나 실제 들어오는 경로 없음." }
+      { type: "warn", text: "212(STK#2 입고) 조건은 로직상 있으나 실제 들어오는 경로 없음." }
     ]
   },
   {
@@ -1037,7 +1388,7 @@ const SCENARIOS = [
     ],
     notes: [
       { type: "info", text: "적재기(2단) 없음, C222·C214 UD는 이송용. 선입선출: M22061~63 (C224/C223/C225)." },
-      { type: "warn", text: "⚠️ C224 → C220: WCS TO STATION(R1107) = 223이면 투입 금지!" }
+      { type: "warn", text: "C224 → C220: WCS TO STATION(R1107) = 223이면 투입 금지!" }
     ]
   },
   {
@@ -1061,7 +1412,7 @@ const SCENARIOS = [
     ],
     notes: [
       { type: "info", text: "C226 → C214는 C214 비어있을 때만 이송. C222·C214 UD는 이송용(2단 적재 없음)." },
-      { type: "warn", text: "⚠️ C224 → C220: WCS TO STATION(R1107) = 223이면 투입 금지!" }
+      { type: "warn", text: "C224 → C220: WCS TO STATION(R1107) = 223이면 투입 금지!" }
     ]
   },
   {
@@ -1081,7 +1432,7 @@ const SCENARIOS = [
       { id: "STK#2", sub: "입고", type: "stk", edge: "" }
     ],
     notes: [
-      { type: "warn", text: "⚠️ C224 → C220: WCS TO STATION(R1107) = 223이면 금지!" }
+      { type: "warn", text: "C224 → C220: WCS TO STATION(R1107) = 223이면 금지!" }
     ]
   },
   {
@@ -1218,7 +1569,7 @@ const SCENARIOS = [
       { id: "AMR", sub: "배출", type: "amr", edge: "" }
     ],
     notes: [
-      { type: "warn", text: "⚠️ STK#3 → C330 포크 스테이션은 자동 반출 없음 — 용도 확인 필요." }
+      { type: "warn", text: "STK#3 → C330 포크 스테이션은 자동 반출 없음 — 용도 확인 필요." }
     ]
   },
 
@@ -1279,7 +1630,7 @@ const SCENARIOS = [
       { id: "AMR", sub: "배출", type: "amr", edge: "" }
     ],
     notes: [
-      { type: "warn", text: "⚠️ STK#4 → C430 포크 스테이션은 자동 반출 없음 — 용도 확인 필요." }
+      { type: "warn", text: "STK#4 → C430 포크 스테이션은 자동 반출 없음 — 용도 확인 필요." }
     ]
   }
 ];
@@ -1376,10 +1727,12 @@ function matchesQuery(scenario, queryTerm) {
   return blob.includes(q);
 }
 
+const NODE_TYPE_LABEL = { amr: "AMR", cv: "CV", dv: "DV", lf: "LIFT", stk: "STK" };
+
 function renderQuickFroms() {
   quickFromChips.innerHTML = QUICK_FROMS.map(code => {
-    const active = normalize(state.from) === normalize(code) ? "active" : "";
-    return `<button class="quick-node mono ${active}" data-from="${code}" type="button">${code}</button>`;
+    const active = normalize(state.from) === normalize(code) ? " active" : "";
+    return `<button class="quick-node${active}" data-from="${code}" type="button">${code}</button>`;
   }).join("");
 }
 
@@ -1413,12 +1766,15 @@ function renderScenarios() {
   if (fromTerm && filtered.length > 0) {
     const directs = filtered.filter(x => x.matchKind === "direct");
     const list = directs.length ? directs : filtered;
-    const pills = list.map(x => `<span class="dest-pill">→ ${escapeHtml(x.sc.to)} <span class="mono" style="color:var(--accent)">[${escapeHtml(x.sc.wcs.join("·"))}]</span></span>`).join("");
+    const items = list.map(x => `<span class="dest-item"><span class="dest-arrow">→</span><span class="dest-name">${escapeHtml(x.sc.to)}</span><span class="dest-code">${escapeHtml(x.sc.wcs.join("·"))}</span></span>`).join("");
     departSummary.innerHTML = `
       <div class="depart-summary-head">
-        <span>📍 <span class="mono">${escapeHtml(fromTerm.toUpperCase())}</span> 에서 갈 수 있는 목적지 (${list.length}개)</span>
+        <span class="depart-kicker">FROM</span>
+        <span class="depart-from">${escapeHtml(fromTerm.toUpperCase())}</span>
+        <span class="depart-text">에서 갈 수 있는 목적지</span>
+        <span class="depart-count">${list.length}개</span>
       </div>
-      <div class="dest-pill-list">${pills}</div>
+      <div class="dest-list">${items}</div>
     `;
     departSummary.classList.remove("hidden");
   } else {
@@ -1428,7 +1784,7 @@ function renderScenarios() {
   if (!filtered.length) {
     cardsContainer.innerHTML = `
       <div class="empty-state">
-        검색 조건에 맞는 시나리오가 없어요.<br>
+        조건에 맞는 시나리오가 없습니다.<br>
         예: 출발에 <b>C124</b>, <b>C224</b> 또는 검색어에 <b>121</b>, <b>R1007</b>, <b>M13196</b>을 입력해 보세요.
       </div>`;
     return;
@@ -1443,32 +1799,37 @@ function renderScenarios() {
 
     const flowHtml = sc.steps.map((st, idx) => {
       const isHl = terms.some(t => normalize(st.id).includes(normalize(t)));
-      const nodeHtml = `<span class="node ${st.type} ${isHl ? "hl" : ""}">
-        <span class="mono">${highlight(st.id, terms)}</span>
-        ${st.sub ? `<small>${highlight(st.sub, terms)}</small>` : ""}
+      const nodeHtml = `<span class="node ${st.type}${isHl ? " hl" : ""}">
+        <span class="node-type">${NODE_TYPE_LABEL[st.type] || st.type.toUpperCase()}</span>
+        <span class="node-id">${highlight(st.id, terms)}</span>
+        ${st.sub ? `<span class="node-sub">${highlight(st.sub, terms)}</span>` : ""}
       </span>`;
       if (idx === sc.steps.length - 1) return nodeHtml;
-      const edgeHtml = st.edge
-        ? `<span class="arrow"><span class="arrow-code mono">${highlight(st.edge, terms)}</span><span>→</span></span>`
-        : `<span class="arrow"><span>→</span></span>`;
+      const edgeHtml = `<span class="edge">${st.edge ? `<span class="edge-code">${highlight(st.edge, terms)}</span>` : ""}<span class="edge-line"></span></span>`;
       return nodeHtml + edgeHtml;
     }).join("");
 
-    const notesHtml = sc.notes.map(n =>
-      `<div class="note ${n.type}">${highlight(n.text, terms)}</div>`
-    ).join("");
+    const notesHtml = sc.notes.map(n => {
+      const text = highlight(String(n.text).replace(/^[\s\u26A0\uFE0F]+/u, ""), terms);
+      return n.type === "warn"
+        ? `<div class="note warn"><span class="note-tag">주의</span>${text}</div>`
+        : `<div class="note info">${text}</div>`;
+    }).join("");
 
     return `
       <article class="card">
         <div class="card-top">
-          <div>
+          <div class="card-main">
             <div class="card-meta">
               <span class="line-badge">${escapeHtml(sc.lineLabel)}</span>
               ${matchBadge}
             </div>
-            <div class="card-title">${highlight(sc.title, terms)}</div>
+            <h2 class="card-title">${highlight(sc.title, terms)}</h2>
           </div>
-          <div class="wcs-badge mono">${highlight(sc.wcs.join(" · "), terms)}</div>
+          <div class="wcs-box">
+            <span class="wcs-label">WCS</span>
+            <span class="wcs-code mono">${highlight(sc.wcs.join(" · "), terms)}</span>
+          </div>
         </div>
         <div class="flow">${flowHtml}</div>
         ${notesHtml ? `<div class="notes">${notesHtml}</div>` : ""}
@@ -1549,7 +1910,7 @@ document.getElementById("resetAllBtn").addEventListener("click", () => {
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     state.tab = btn.dataset.tab;
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab-btn").forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
     document.getElementById("tab-search").classList.toggle("hidden", state.tab !== "search");
     document.getElementById("tab-dict").classList.toggle("hidden", state.tab !== "dict");
     document.getElementById("tab-maps").classList.toggle("hidden", state.tab !== "maps");
@@ -1563,6 +1924,10 @@ function openLightbox(src) {
 function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
 }
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeLightbox();
+});
 
 // Init
 renderQuickFroms();
