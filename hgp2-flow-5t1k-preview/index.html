@@ -2310,9 +2310,13 @@ function verdictCopyText() {
     warns.forEach(t => lines.push(`주의: ${t}`));
   } else {
     const alts = alternativesFor(fromTerm);
-    lines.push(alts.length
-      ? `${fromTerm.toUpperCase()} 에서 갈 수 있는 목적지: ${alts.join(" · ")}`
-      : `${fromTerm.toUpperCase()} 기준 대안 목적지를 찾지 못했습니다.`);
+    if (alts.length) {
+      lines.push(`${fromTerm.toUpperCase()} 에서 갈 수 있는 목적지: ${alts.join(" · ")}`);
+    } else if (state.line !== "ALL" || state.tag) {
+      lines.push(`라인·구분 필터 적용 중 — 필터를 풀면 경로가 있습니다.`);
+    } else {
+      lines.push(`${fromTerm.toUpperCase()} 기준 대안 목적지를 찾지 못했습니다.`);
+    }
   }
   return lines.join("\n");
 }
@@ -2464,7 +2468,9 @@ function verdictHtml(fromTerm, toTerm, list) {
     ? `<div class="verdict-note">라인·구분 필터 때문에 제외됨 — 필터를 풀면 ${hidden}건 있습니다. <button class="link-btn" type="button" data-clear-filters>필터 해제</button></div>`
     : "";
   const alts = alternativesFor(fromTerm);
-  const altHtml = alts.length
+  const altHtml = filterNote
+    ? ""
+    : alts.length
     ? `<div class="verdict-alt">
          <span class="verdict-alt-label">${escapeHtml(fromTerm.toUpperCase())} 에서 갈 수 있는 목적지</span>
          ${alts.map(a => `<button class="dest-item" type="button" data-set-to="${escapeHtml(a)}" title="이 목적지로 판정"><span class="dest-name">${escapeHtml(a)}</span></button>`).join("")}
