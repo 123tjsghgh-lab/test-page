@@ -589,6 +589,7 @@
   .chip:hover { border-color: var(--line-3); color: var(--text); }
   .chip.on { background: var(--text); border-color: var(--text); color: #202904; }
   .chip-warn.on { background: var(--coral); border-color: var(--coral); color: #2A0B09; }
+  .chip .lbl-s { display: none; }
 
   .list-body {
     min-height: 0;
@@ -1143,7 +1144,9 @@
     .node-sub { font-size: 9.5px; }
     .edge-code { font-size: 9px; max-width: 66px; }
     .detail-note { display: none; }
-    .chip { font-size: 10.5px; padding: 4px 8px; }
+    .chip { font-size: 11px; padding: 4px 8px; }
+    .chip .lbl { display: none; }
+    .chip .lbl-s { display: inline; }
     .flow { flex-direction: column; align-items: stretch; gap: 4px; padding: 10px; }
     .node { min-width: 0; }
     .edge {
@@ -1270,11 +1273,11 @@
           </div>
           <div class="filters" id="lineChips">
             <div class="chips" role="group" aria-label="라인">
-              <button class="chip on" data-line="ALL" type="button">전체</button>
-              <button class="chip" data-line="2F-1" type="button">2F 1라인</button>
-              <button class="chip" data-line="2F-2" type="button">2F 2라인</button>
-              <button class="chip" data-line="1F-3" type="button">1F 3라인</button>
-              <button class="chip" data-line="1F-4" type="button">1F 4라인</button>
+              <button class="chip on" data-line="ALL" type="button"><span class="lbl">전체</span><span class="lbl-s">전체</span></button>
+              <button class="chip" data-line="2F-1" type="button"><span class="lbl">2F 1라인</span><span class="lbl-s">2F1</span></button>
+              <button class="chip" data-line="2F-2" type="button"><span class="lbl">2F 2라인</span><span class="lbl-s">2F2</span></button>
+              <button class="chip" data-line="1F-3" type="button"><span class="lbl">1F 3라인</span><span class="lbl-s">1F3</span></button>
+              <button class="chip" data-line="1F-4" type="button"><span class="lbl">1F 4라인</span><span class="lbl-s">1F4</span></button>
             </div>
             <div class="chips" role="group" aria-label="구분">
               <button class="chip chip-warn" data-tag="warn" type="button">금지·알람·예외</button>
