@@ -2590,8 +2590,9 @@ function renderQuickChips() {
   const mode = state.quickMode;
   const list = mode === "from" ? QUICK_FROMS : QUICK_TOS;
   const current = normalize(mode === "from" ? state.from : state.to);
+  const bare = s => normalize(s).replace(/^c(?=\d)/, "");
   quickFromChips.innerHTML = list.map(code => {
-    const active = current && normalize(code) === current ? " active" : "";
+    const active = current && (normalize(code) === current || bare(code) === bare(current)) ? " active" : "";
     return `<button class="qchip${active}" data-quick="${escapeHtml(code)}" type="button">${escapeHtml(code)}</button>`;
   }).join("");
   quickHint.textContent = mode === "from" ? "출발을 누르면 갈 수 있는 목적지가 나옵니다" : "도착을 누르면 들어오는 출발지가 나옵니다";
