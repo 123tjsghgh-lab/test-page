@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mobile preview</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #202020; }
+  .row { display: flex; gap: 16px; padding: 12px; align-items: flex-start; }
+  .clip { width: 360px; height: 820px; overflow: hidden; background: #111804; position: relative; border-radius: 8px; }
+  .clip iframe { width: 360px; height: 2600px; border: 0; display: block; }
+  .clip.off1 iframe { transform: translateY(-820px); }
+  .clip.off2 iframe { transform: translateY(-1640px); }
+  .cap { color: #ccc; font: 12px sans-serif; text-align: center; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="clip"><iframe src="index.html"></iframe></div>
+  <div class="clip off1"><iframe src="index.html"></iframe></div>
+  <div class="clip off2"><iframe src="index.html"></iframe></div>
+</div>
+</body>
+</html>
