@@ -952,6 +952,12 @@
     text-underline-offset: 2px;
   }
   .empty-jump { margin-top: 10px; }
+  .result-none {
+    padding: 12px 2px 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
 
   /* ---------- Verdict banner (FROM + TO) ---------- */
   .verdict {
@@ -2453,6 +2459,10 @@ function verdictHtml(fromTerm, toTerm, list) {
     return `<div class="verdict v-ok">${head}${warnHtml}${viaHtml}</div>`;
   }
 
+  const hidden = SCENARIOS.filter(sc => matchesFrom(sc, fromTerm).match && matchesTo(sc, toTerm).match && matchesQuery(sc, state.query.trim())).length;
+  const filterNote = hidden > 0 && (state.line !== "ALL" || state.tag)
+    ? `<div class="verdict-note">라인·구분 필터 때문에 제외됨 — 필터를 풀면 ${hidden}건 있습니다. <button class="link-btn" type="button" data-clear-filters>필터 해제</button></div>`
+    : "";
   const alts = alternativesFor(fromTerm);
   const altHtml = alts.length
     ? `<div class="verdict-alt">
@@ -2460,7 +2470,7 @@ function verdictHtml(fromTerm, toTerm, list) {
          ${alts.map(a => `<button class="dest-item" type="button" data-set-to="${escapeHtml(a)}" title="이 목적지로 판정"><span class="dest-name">${escapeHtml(a)}</span></button>`).join("")}
        </div>`
     : `<div class="verdict-note">${escapeHtml(fromTerm.toUpperCase())} 기준 대안 목적지를 찾지 못했습니다.</div>`;
-  return `<div class="verdict v-no">${head}${altHtml}</div>`;
+  return `<div class="verdict v-no">${head}${filterNote}${altHtml}</div>`;
 }
 
 function renderScenarios() {
@@ -2515,11 +2525,7 @@ function renderScenarios() {
 
   if (!filtered.length) {
     if (bothTerms) {
-      cardsContainer.innerHTML = `
-        <div class="empty-state">
-          <b>${escapeHtml(fromTerm.toUpperCase())} → ${escapeHtml(toTerm.toUpperCase())}</b> 조합은 시나리오에 없습니다.<br>
-          위 판정 배너의 대안 목적지를 누르면 바로 다시 판정합니다.
-        </div>`;
+      cardsContainer.innerHTML = `<div class="result-none">해당 조합의 시나리오가 없습니다 — 위 판정 배너의 대안 목적지를 누르면 바로 다시 판정합니다.</div>`;
     } else {
       cardsContainer.innerHTML = `
         <div class="empty-state">
@@ -2785,6 +2791,16 @@ document.addEventListener("click", async e => {
     state.to = setTo.dataset.setTo;
     toInput.value = state.to;
     renderQuickChips();
+    renderScenarios();
+    return;
+  }
+
+  const clearFilters = e.target.closest("[data-clear-filters]");
+  if (clearFilters) {
+    state.line = "ALL";
+    state.tag = "";
+    document.querySelectorAll("#lineChips [data-line]").forEach(b => b.classList.toggle("active", b.dataset.line === "ALL"));
+    document.querySelectorAll("#lineChips [data-tag]").forEach(b => b.classList.remove("active"));
     renderScenarios();
     return;
   }
