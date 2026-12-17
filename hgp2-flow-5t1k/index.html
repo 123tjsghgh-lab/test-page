@@ -82,6 +82,7 @@
     padding: 0 3px;
     border-radius: 4px;
     font-weight: 700;
+    line-height: 1.1;
   }
 
   /* ---------- Header ---------- */
@@ -2174,7 +2175,16 @@ function primaryDest(scenario, q) {
   return parts[0];
 }
 
-function badgeFor(scenario) {
+function badgeFor(scenario, toTerm) {
+  const q = normalize(toTerm || "");
+  if (q) {
+    const dest = destTokens(scenario).find(t => t.includes(q));
+    const m = dest && dest.match(/^c(\d{3})$/);
+    if (m) {
+      const hit = (scenario.wcs || []).find(w => String(w).trim() === m[1]);
+      if (hit) return String(hit).trim();
+    }
+  }
   const t = String((scenario.wcs || [])[0] || "").trim();
   return t || firstNode(scenario.to);
 }
@@ -2434,7 +2444,7 @@ function rowHtml({ sc, fromKind }, fromTerm, toTerm, terms) {
   return `
     <div class="row-wrap">
       <button class="row" type="button" data-row="${escapeHtml(sc.id)}" aria-expanded="${sel ? "true" : "false"}">
-        <span class="row-code${sel ? " on" : ""}">${highlight(badgeFor(sc), terms)}</span>
+        <span class="row-code${sel ? " on" : ""}">${highlight(badgeFor(sc, toTerm), terms)}</span>
         <span class="row-main">
           <span class="row-dest">${highlight(mainText, terms)}</span>
           <span class="row-sub">${highlight(sc.from, terms)} 출발${fromKind === "via" ? ' · <span class="via">경유 일치</span>' : ""}</span>
