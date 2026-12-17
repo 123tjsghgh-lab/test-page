@@ -1510,9 +1510,9 @@ const SCENARIOS = [
     id: "2f1-c124-121",
     line: "2F-1",
     lineLabel: "2F 1라인 · L120 (113·122)",
-    title: "C124(AMR 투입) → L120 상승 → C121 AMR 배출",
+    title: "C124(AMR 투입) → L120 상승 → C122(적재기) · C121 AMR 배출",
     from: "C124",
-    to: "C121 (AMR 배출)",
+    to: "C121 (AMR 배출) · C122(적재기)",
     wcs: ["121", "122"],
     tags: ["fifo", "div", "warn"],
     steps: [
@@ -1525,6 +1525,7 @@ const SCENARIOS = [
     ],
     notes: [
       { type: "info", text: "선입선출: M12061(C124) / M12062(C123) / M12063(C125). 리프트 ↑ 121·122·111·114·123." },
+      { type: "info", text: "L120 → C122 적재기: 122는 보관·재요청 코드. AMR 배출은 121(C121)로 나간다." },
       { type: "warn", text: "C124 → C120: WCS TO STATION(R1007) = 123이면 투입 금지!" }
     ]
   },
@@ -1532,9 +1533,9 @@ const SCENARIOS = [
     id: "2f1-c124-111",
     line: "2F-1",
     lineLabel: "2F 1라인 · L120 (113·122)",
-    title: "C124(AMR 투입) → L120 상승 → C126 → C111 AMR 배출",
+    title: "C124(AMR 투입) → L120 상승 → C126 → C114(적재기) · C111 AMR 배출",
     from: "C124",
-    to: "C111 (AMR 배출)",
+    to: "C111 (AMR 배출) · C114(적재기)",
     wcs: ["111", "114"],
     tags: ["fifo", "div", "warn"],
     steps: [
@@ -1549,6 +1550,7 @@ const SCENARIOS = [
     ],
     notes: [
       { type: "info", text: "C126 → C114는 C114가 비어있을 때만 진입. 선입선출 M12061(C124)." },
+      { type: "info", text: "C114 적재기: 114는 보관·재요청 코드. AMR 배출은 111(C111)로 나간다." },
       { type: "warn", text: "C124 → C120: WCS TO STATION(R1007) = 123이면 투입 금지!" }
     ]
   },
@@ -2008,7 +2010,7 @@ const ALARM_DICT = [
     where: "2F 1라인 · C124 → C120",
     symptom: "C124에서 C120으로 투입 금지",
     cause: "WCS TO STATION(R1007) 값이 123",
-    check: "R1007이 123이면 투입하지 않음. C124에서 데이터상 가능한 목적지: 121(C121) · 111(C111) · 123(C123·STK#1) · 125(STK#3).",
+    check: "R1007이 123이면 투입하지 않음. C124에서 데이터상 가능한 목적지: 121(C121) · 122(C122 적재기) · 111(C111) · 114(C114 적재기) · 123(C123·STK#1) · 125(STK#3).",
     src: "BIT_DICT · 시나리오 2f1-c124-121 / c124-111 / c124-123"
   },
   {
